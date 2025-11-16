@@ -10,6 +10,7 @@ Main loop:
 
 import cv2
 import time
+import subprocess
 #import pyttsx3
 from langchain_gigachat.chat_models import GigaChat
 from langchain_core.messages import HumanMessage
@@ -138,6 +139,7 @@ def main():
                     desc = ask_gigachat(path)
                     print("GigaChat:", desc)
                     speak(desc)
+                    subprocess.run(["rm", PHOTO_PATH])
                 else:
                     speak("Camera error.")
             else:
